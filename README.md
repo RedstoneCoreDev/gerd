@@ -20,15 +20,20 @@ This requires Internet to download JUnit to test `gerd`.
 ### `gerd` commands:
 > [!TIP]
 > Running `gerd` without or invalid arguments will print a usage message. Don't forget to run the commands using the command `Setup.java` gave you.
+
+```
 `gerd new project <name>`     - Creates a new `gerd` Java project
 `gerd build`                  - Builds the project's source files in src/
 `gerd run <main entry>`       - Runs the project, requires main entry, the file that has the main method but without the .java extension (Main.java -> Main)
 `gerd test`                   - Runs the test files in the test/ directory
 `gerd clean`                  - Deletes the target/ directory
 `gerd selftest`               - Tests if `gerd` is working properly
+```
 
 ### Structure of a `gerd` project
 A `gerd` project looks like this:
+
+```
 Gerd
 ├── lib
 │   └── junit-platform-console-standalone-1.11.4.jar
@@ -39,6 +44,7 @@ Gerd
 │   └── HelloWorldTest.class
 └── test
     └── HelloWorldTest.java
+```
 
 Note that `gerd` searches src/ recursively to also catch packages.
 
