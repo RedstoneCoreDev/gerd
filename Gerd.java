@@ -75,6 +75,10 @@ public class Gerd {
                 }
                 break;
 
+            case "help":
+                Log.printHelp();
+                break;
+
             default:
                 Log.Error("No such Argument");
                 Log.printHelp();

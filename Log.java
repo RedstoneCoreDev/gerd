@@ -14,13 +14,14 @@ public class Log {
      */
     public static void printHelp() {
         System.out.println("Usage:");
-        System.out.println("    gerd build                      - Build the src directory");
-        System.out.println("    gerd run <main entry>           - Run your project");
+        System.out.println("    gerd new <project|package> <name>    - Create a new project or package");
+        System.out.println("    gerd build                           - Build the src directory");
+        System.out.println("    gerd run <main entry>                - Run your project");
         System.out.println(
-                "    gerd test                       - Run the tests for your projects. Will download JUnit automatically.");
-        System.out.println("    gerd clean                      - Clean target folder");
-        System.out.println("    gerd new project <name>         - Create a new project");
-        System.out.println("    gerd selftest                   - Test gerd");
+                "    gerd test                            - Run the tests for your projects. Will download JUnit automatically.");
+        System.out.println("    gerd clean                           - Clean target folder");
+        System.out.println("    gerd selftest                        - Test gerd");
+        System.out.println("    gerd help                            - Prints this");
 
         // Log.Log(" gerd add library <library> - Adds Library to the local registry");
         // Log.Log(" gerd remove library <library> - Deletes Library from the local
