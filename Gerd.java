@@ -142,7 +142,7 @@ public class Gerd {
     /**
      * Runs the Project compiled .class files from target/
      *
-     * @param String main file
+     * @param main main entry point
      * @return String error message or empty on success
      */
     private static String run(String main) {
@@ -374,7 +374,7 @@ public class Gerd {
     /**
      * Handles the new command from the CLI
      *
-     * @param String[] args all arguments given to the CLI
+     * @param args all arguments given to the CLI
      */
     private static int new_handler(String[] args) {
 
@@ -415,7 +415,7 @@ public class Gerd {
     /**
      * Creates a new project
      *
-     * @param String name of the project
+     * @param name of the project
      * @return 0 on success, 1 on failure
      */
     private static int new_project(String name) {
@@ -462,7 +462,7 @@ public class Gerd {
     /**
      * Creates a directory
      *
-     * @param String directory name
+     * @param name is the directory name
      * @return Path which was created
      *
      * @throws IOException              if an IO Error occurs
@@ -479,7 +479,7 @@ public class Gerd {
     /**
      * Creates a directory
      *
-     * @param Path directory name
+     * @param path is the directory path
      * @return Path which was created
      *
      * @throws IOException              if an IO Error occurs
@@ -504,7 +504,7 @@ public class Gerd {
     /**
      * Deletes a directory
      *
-     * @param String directory
+     * @param directory which to delete
      * @return number of failed deletions
      *
      * @throws IOException if an IO Error occurs
@@ -548,8 +548,8 @@ public class Gerd {
     /**
      * Lists all Files with a specific Extension
      *
-     * @param String directory to search in
-     * @param String extension to search for
+     * @param directory to search in
+     * @param extension to search for
      * @return List<String> with all Files as individual items
      */
     private static List<String> listFilesWithExtension(String directory, String extension) {
@@ -568,7 +568,7 @@ public class Gerd {
     /**
      * Converts a List to a Path
      *
-     * @param the List<String>
+     * @param list to create the String from
      * @return the Path as String
      */
     private static String createPathFromList(List<String> list) {
@@ -588,7 +588,7 @@ public class Gerd {
     /**
      * Executes a command as a seperate process
      *
-     * @param List<String> command seperated by space in individual items
+     * @param command seperated by space in individual items
      * @return exit code
      *
      * @throws IOException
