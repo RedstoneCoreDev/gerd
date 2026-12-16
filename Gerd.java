@@ -389,12 +389,20 @@ public class Gerd {
             return 1;
         }
 
+        int err;
         switch (command) {
             case "project":
-                int err = new_project(argument);
+                err = new_project(argument);
                 if (err == 1) {
                     Log.Error("Failed to create new project");
                     return 1;
+                }
+                break;
+
+            case "package":
+                err = new_package(argument);
+                if (err == 1) {
+                    Log.Error("Failed to create new package");
                 }
                 break;
 
@@ -422,6 +430,33 @@ public class Gerd {
         } catch (Exception e) {
             return 1;
         }
+    }
+
+    /**
+     * Creates a new package folder and java file
+     *
+     * @param name of the package
+     * @return 0 on success, 1 on failure
+     */
+    private static int new_package(String name) {
+
+        Path cwd = Path.of(System.getProperty("user.dir"));
+        String lowerPkg = name.toLowerCase();
+        boolean isSrc = cwd.getFileName() != null && cwd.getFileName().toString().equals("src");
+
+        try {
+            if (isSrc) {
+                Path pkgDir = createDirectory(lowerPkg);
+                Files.createFile(pkgDir.resolve(name + ".java"));
+            } else {
+                Path pkgDir = createDirectory(Path.of("src", lowerPkg));
+                Files.createFile(pkgDir.resolve(name + ".java"));
+            }
+        } catch (IOException e) {
+            return 1;
+        }
+
+        return 0;
     }
 
     /**
